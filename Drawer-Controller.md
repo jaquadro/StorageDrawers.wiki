@@ -16,6 +16,8 @@ Using a [[Drawer Key]] on a controller will cause all connected drawers to lock 
 
 Controllers can be hooked up to hoppers, pipes, ducts, storage buses, or any other block that expects to work with a generic IInventory (like a chest).  These external devices and transport blocks will be able to pull any item from the connected drawer network, or insert items into the network.
 
+If you want to attach more devices to a controller than can be physically accommodated, strongly prefer using a [[Controller Slave]] for these extra connections rather than adding another controller to the network.  Controllers need to perform considerable bookkeeping compared to slaves, which are practically free in terms of server resources.
+
 ### Drawer Networks
 
 #### Network Building
