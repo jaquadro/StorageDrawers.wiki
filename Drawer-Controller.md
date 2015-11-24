@@ -1,5 +1,5 @@
 <img src="images/rec-controller.png" align="right" />
-The drawer controller is an advanced inventory routing block and the heart of a drawer network.  It will search for any connected drawer within 12 blocks, and then expose all of those drawers as a large combined inventory. This lets you hook up a single pipe, tube, duct, spark, storage bus, etc. and interact with the entire bank of drawers.
+The drawer controller is an advanced inventory routing block and the heart of a drawer network.  A Drawer Network is a concept for a group of connected drawers managed by a single [[Drawer Controller]].  By interfacing with a controller or [[Controller Slave]], the entire network of drawers can be exposed to the player or an external system as a single large inventory.
 
 #### Range
 <img src="images/scr-controller-range.png" />
@@ -15,3 +15,18 @@ Using a [[Drawer Key]] on a controller will cause all connected drawers to lock 
 <img src="images/scr-controller.png" />
 
 Controllers can be hooked up to hoppers, pipes, ducts, storage buses, or any other block that expects to work with a generic IInventory (like a chest).  These external devices and transport blocks will be able to pull any item from the connected drawer network, or insert items into the network.
+
+### Drawer Networks
+
+#### Network Building
+Drawer controllers rebuild their internal network directory every 5 seconds.  Thus if you add or remove a drawer from the network, it may take up to 5 seconds for that change to be recognized.  Even if you sever the entire network from its controller, the controller will still maintain its "connection" to those drawers for a short period.
+
+#### Item Insertion
+When items are inserted into a controller (or a bound slave), drawer slots are searched with the following priorities:
+* Look for any drawers with a void upgrade and contain the same item.
+* Look for any drawers that are locked and contain the same item.
+* Look for any drawers that are unlocked and contain the same item.
+* Look for any drawers that are unlocked and are empty.
+If an item can't be placed for a given rule because a drawer is full, it will look to the next rule.  If more than one valid destination is found at the highest applicable priority, then the slot nearest the controller (by connection length) will generally be chosen.
+
+**A note on network rebuilds:** If the status of a drawer changes (such as whether it's locked or empty), that change will not be recognized until the controller performs its periodic rebuild.  This can cause items to route unexpectedly, such as an item being placed into a freshly emptied slot when there is another drawer further away that still has room.  This can be avoided by locking drawers.  Network rebuilds may be made more intelligent in a future release.
