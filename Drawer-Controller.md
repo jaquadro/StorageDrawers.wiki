@@ -30,6 +30,7 @@ When items are inserted into a controller (or a bound slave), drawer slots are s
 * Look for any drawers that are unlocked and contain the same item.
 * Look for any drawers that are unlocked and have a void upgrade and contain the same item.
 * Look for any drawers that are unlocked and are empty.
+
 If an item can't be placed for a given rule because a drawer is full, it will look to the next rule.  If more than one valid destination is found at the highest applicable priority, then the slot nearest the controller (by connection length) will generally be chosen.
 
 **A note on network rebuilds:** If the status of a drawer changes (such as whether it's locked or empty), that change will not be recognized until the controller performs its periodic rebuild.  This can cause items to route unexpectedly, such as an item being placed into a freshly emptied slot when there is another drawer further away that still has room.  This can be avoided by locking drawers.  Network rebuilds may be made more intelligent in a future release.
