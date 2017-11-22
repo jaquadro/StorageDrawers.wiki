@@ -25,9 +25,10 @@ Drawer controllers rebuild their internal network directory every 5 seconds.  Th
 
 #### Item Insertion
 When items are inserted into a controller (or a bound slave), drawer slots are searched with the following priorities:
-* Look for any drawers with a void upgrade and contain the same item.
 * Look for any drawers that are locked and contain the same item.
+* Look for any drawers that are locked and have a void upgrade and contain the same item.
 * Look for any drawers that are unlocked and contain the same item.
+* Look for any drawers that are unlocked and have a void upgrade and contain the same item.
 * Look for any drawers that are unlocked and are empty.
 If an item can't be placed for a given rule because a drawer is full, it will look to the next rule.  If more than one valid destination is found at the highest applicable priority, then the slot nearest the controller (by connection length) will generally be chosen.
 
